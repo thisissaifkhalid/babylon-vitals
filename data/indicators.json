@@ -1,0 +1,228 @@
+{
+  "indicators": [
+    {
+      "id": "hr",
+      "name": "Heart rate (resting)",
+      "short": "Heart rate",
+      "region": "heart",
+      "hazards": ["gravity", "radiation"],
+      "acquisition": {
+        "source": "Wearable sensor",
+        "cadence": "Continuous"
+      },
+      "parts": [
+        {
+          "id": "hr",
+          "label": "Heart rate",
+          "unit": "bpm",
+          "decimals": 0,
+          "sdFloor": 2,
+          "standard": {
+            "band": [50, 100],
+            "normal": [50, 100],
+            "safe": [40, 120],
+            "upper": "inclusive"
+          },
+          "inputRange": [25, 250]
+        }
+      ],
+      "guidance": {
+        "what": "How many times your heart beats per minute while you are resting.",
+        "how": "Sit still for 5 minutes. Use a wrist or chest sensor or a pulse oximeter, or count your pulse at the wrist for 30 seconds and double it. Measure at the same time every day.",
+        "why": "Resting heart rate is a quick sign of how hard your cardiovascular system is working. A steady rise often appears before you feel unwell.",
+        "space": "Body fluids shift toward the head in microgravity, exercise load changes, and radiation exposure acts on the heart and blood vessels. Stress and poor sleep also raise resting heart rate.",
+        "alert": "Typical adult guide: persistently above 100 or below 50 bpm, chest pain or fainting, or a climb of about 10 bpm above your own baseline that does not settle.",
+        "act": "Rest 5 minutes and measure again. Check hydration, caffeine, sleep and workload. Stop exercise if you have chest pain or dizziness, and contact the crew medical officer or flight surgeon."
+      }
+    },
+    {
+      "id": "bp",
+      "name": "Blood pressure",
+      "short": "Blood pressure",
+      "region": "heart",
+      "hazards": ["gravity", "radiation"],
+      "acquisition": {
+        "source": "Upper-arm cuff",
+        "cadence": "07:30 daily"
+      },
+      "parts": [
+        {
+          "id": "sys",
+          "label": "Systolic",
+          "unit": "mmHg",
+          "decimals": 0,
+          "sdFloor": 3,
+          "standard": {
+            "band": [95, 129],
+            "normal": [95, 130],
+            "safe": [85, 140],
+            "upper": "exclusive"
+          },
+          "inputRange": [50, 260]
+        },
+        {
+          "id": "dia",
+          "label": "Diastolic",
+          "unit": "mmHg",
+          "decimals": 0,
+          "sdFloor": 2,
+          "standard": {
+            "band": [60, 84],
+            "normal": [60, 85],
+            "safe": [55, 90],
+            "upper": "exclusive"
+          },
+          "inputRange": [30, 160]
+        }
+      ],
+      "guidance": {
+        "what": "The force of blood on your artery walls. The top number (systolic) is while the heart beats; the bottom (diastolic) is between beats.",
+        "how": "Sit calmly for 5 minutes with an automatic upper-arm cuff at heart level, same arm each time. Take two readings one minute apart and record the average.",
+        "why": "Blood pressure shows how well the heart and blood vessels are coping. High pressure can stay silent for a long time.",
+        "space": "Fluid redistribution in microgravity and less load on the body change how the cardiovascular system works. Cardiovascular events are among the health problems NASA’s Human Research Program studies.",
+        "alert": "Typical adult guide: 140/90 or higher, or below 90/60, or severe headache, blurred vision or dizziness, or a steady climb of about 8 mmHg systolic above your baseline.",
+        "act": "Sit quietly and re-measure. Reduce salt and caffeine, drink water, keep your prescribed exercise. Report readings that stay high."
+      }
+    },
+    {
+      "id": "glu",
+      "name": "Blood sugar",
+      "short": "Blood sugar",
+      "region": "metab",
+      "hazards": ["closed", "isolation"],
+      "acquisition": {
+        "source": "Glucometer or skin sensor",
+        "cadence": "07:30 daily"
+      },
+      "parts": [
+        {
+          "id": "glu",
+          "label": "Blood sugar",
+          "unit": "mg/dL",
+          "decimals": 0,
+          "sdFloor": 3,
+          "standard": {
+            "band": [70, 99],
+            "normal": [70, 99],
+            "safe": [60, 125],
+            "upper": "inclusive"
+          },
+          "inputRange": [20, 600]
+        }
+      ],
+      "guidance": {
+        "what": "The amount of sugar in your blood. It shows how your body is using food for energy.",
+        "how": "Wash your hands, prick a fingertip and read a drop of blood with a glucometer, ideally before breakfast. A skin-worn sensor can also track it.",
+        "why": "Blood sugar reflects diet, stress and how the body handles energy, and changes can show before symptoms do.",
+        "space": "A changed diet, less activity, stress and disrupted sleep can all move blood sugar. Inadequate nutrition is one of the risks tracked for long missions.",
+        "alert": "Typical adult guide (fasting): 126 mg/dL or higher, or below 70 with shaking, sweating or confusion, or a steady rise of about 8–10 mg/dL above your baseline.",
+        "act": "Re-test after washing your hands. Review meals, hydration and exercise. Eat something if low. Report repeated high readings."
+      }
+    },
+    {
+      "id": "tmp",
+      "name": "Body temperature",
+      "short": "Temperature",
+      "region": "body",
+      "hazards": ["closed", "radiation"],
+      "acquisition": {
+        "source": "Wearable sensor",
+        "cadence": "Continuous"
+      },
+      "parts": [
+        {
+          "id": "tmp",
+          "label": "Temperature",
+          "unit": "°C",
+          "decimals": 1,
+          "sdFloor": 0.15,
+          "standard": {
+            "band": [36, 37.5],
+            "normal": [36, 37.5],
+            "safe": [35.5, 38],
+            "upper": "inclusive"
+          },
+          "inputRange": [30, 43]
+        }
+      ],
+      "guidance": {
+        "what": "Your body temperature. It rises when the body fights infection or struggles with heat.",
+        "how": "Use a forehead or ear thermometer, same site each day, at least 30 minutes after exercise and away from vents or hot equipment.",
+        "why": "A fever is an early, simple sign of infection or heat stress, and it takes seconds to check.",
+        "space": "A small closed cabin spreads germs easily, and spaceflight is linked to immune-system changes. Heat from equipment and exercise can also raise body temperature.",
+        "alert": "Typical adult guide: 38.0 °C or higher, or below 35.5 °C, or a rise of about 0.4 °C above your baseline that stays, especially with chills, cough or sore throat.",
+        "act": "Rest and drink water. If infection is possible, keep distance from crewmates and wear a mask. Check cabin temperature and report to the flight surgeon."
+      }
+    },
+    {
+      "id": "slp",
+      "name": "Sleep",
+      "short": "Sleep",
+      "region": "brain",
+      "hazards": ["isolation", "closed"],
+      "acquisition": {
+        "source": "Wearable and sleep log",
+        "cadence": "22:00 nightly"
+      },
+      "parts": [
+        {
+          "id": "slp",
+          "label": "Sleep",
+          "unit": "h",
+          "decimals": 1,
+          "sdFloor": 0.4,
+          "standard": {
+            "band": [6, 9],
+            "normal": [6, null],
+            "safe": [5, null],
+            "upper": "inclusive"
+          },
+          "inputRange": [0, 24]
+        }
+      ],
+      "guidance": {
+        "what": "Hours of sleep per night. It is when your body and mind recover.",
+        "how": "Wear a wrist activity tracker, or log lights-out and wake-up time by hand.",
+        "why": "Sleep loss shows up in mood, attention and heart health, and it often changes first.",
+        "space": "Light cycles, noise, tight schedules and isolation can disrupt sleep. Wrist-worn activity trackers are already used in NASA research.",
+        "alert": "Typical adult guide: under 5 hours two nights in a row, or a drop of 1 hour or more from your own baseline that lasts several days.",
+        "act": "Keep a fixed sleep window, dim the lights an hour before bed, limit caffeine, and tell the crew medical officer if it continues."
+      }
+    },
+    {
+      "id": "mod",
+      "name": "Mood",
+      "short": "Mood",
+      "region": "brain",
+      "hazards": ["isolation", "distance"],
+      "acquisition": {
+        "source": "Manual entry",
+        "cadence": "22:00 daily"
+      },
+      "parts": [
+        {
+          "id": "mod",
+          "label": "Mood (1–10)",
+          "unit": "/10",
+          "decimals": 1,
+          "sdFloor": 0.7,
+          "standard": {
+            "band": [4, 10],
+            "normal": [4, null],
+            "safe": [3, null],
+            "upper": "inclusive"
+          },
+          "inputRange": [1, 10]
+        }
+      ],
+      "guidance": {
+        "what": "A quick self-rating from 1 (very low) to 10 (very good).",
+        "how": "Tap one number a day with an optional note. It takes ten seconds.",
+        "why": "How you feel is real data, and mood is one of the first things to slip under pressure.",
+        "space": "Isolation and confinement and distance from Earth are core spaceflight hazards for behavioral health. Catching a slide early is easier than responding to a crisis.",
+        "alert": "Typical adult guide: 3 or lower for two days, withdrawing from the crew, or irritability that affects work, or a drop of 2 points or more from your baseline.",
+        "act": "Keep routines and exercise, schedule a private call with family, talk with a crew member, and request a behavioral-health check-in."
+      }
+    }
+  ]
+}

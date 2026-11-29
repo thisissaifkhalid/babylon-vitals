@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Babylon Vitals · Astronaut Health Monitoring</title>
+    <meta
+      name="description"
+      content="Personal-baseline early warning for astronaut health. Simulated-data prototype by Team Babylon Station, NASA Space Apps Challenge 2026."
+    />
+    <meta name="theme-color" content="#f4f7fb" />
+    <link rel="icon" type="image/png" href="assets/images/logo.png" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="brand">
+          <img class="brand__logo" src="assets/images/logo.png" alt="Babylon Station" width="58" height="58" />
+          <div>
+            <h1 class="brand__title">Babylon Vitals</h1>
+            <p class="brand__tagline">Astronaut Health Monitoring &amp; Early-Warning System</p>
+          </div>
+        </div>
+        <p class="site-header__team">Babylon Station · DMU Dubai</p>
+      </header>
+
+      <div class="notice notice--error" id="load-error" role="alert" hidden></div>
+
+      <div class="toolbar">
+        <section class="controls" aria-label="Mission controls">
+          <div class="field">
+            <label class="field__label" for="environment-select">Environment</label>
+            <select class="select" id="environment-select"></select>
+          </div>
+
+          <div class="field">
+            <span class="field__label" id="compare-label">Compare my readings with</span>
+            <div class="segmented" role="group" aria-labelledby="compare-label">
+              <button class="segmented__option" type="button" data-mode="standard" aria-pressed="true">
+                Standard ranges
+              </button>
+              <button class="segmented__option" type="button" data-mode="baseline" aria-pressed="false">
+                My own baseline
+              </button>
+            </div>
+          </div>
+
+          <div class="field field--grow">
+            <label class="field__label" for="day-slider">Mission day</label>
+            <div class="day-picker">
+              <input class="day-picker__slider" id="day-slider" type="range" min="1" max="14" value="7" step="1" />
+              <output class="day-picker__value" id="day-value" for="day-slider">Day 7 / 14</output>
+              <button class="button button--primary day-picker__play" id="play-button" type="button">
+                ▶ Play mission
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="mission-summary" id="mission-summary" aria-live="polite"></div>
+      </div>
+
+      <main class="dashboard">
+        <section class="card scenario-bar" aria-labelledby="scenario-title">
+          <h2 class="card__title" id="scenario-title">What-if simulator · inject a stressor</h2>
+          <div class="scenario-bar__actions" id="scenario-actions"></div>
+          <p class="scenario-bar__note" id="scenario-note"></p>
+        </section>
+
+        <div class="dashboard__overview">
+          <aside class="card body-map" aria-labelledby="body-map-title">
+            <h2 class="card__title" id="body-map-title">Body map · tap a region</h2>
+            <svg class="body-map__figure" viewBox="0 0 340 500" role="group" aria-label="Body regions">
+              <defs>
+                <g id="body-silhouette">
+                  <ellipse cx="120" cy="50" rx="28" ry="34" />
+                  <rect x="107" y="80" width="26" height="24" rx="8" />
+                  <path
+                    d="M76 102 Q120 90 164 102 Q176 108 176 126 L176 250 Q176 288 166 306 L74 306 Q64 288 64 250 L64 126 Q64 108 76 102Z"
+                  />
+                  <path d="M66 108 Q42 116 36 166 L27 262 Q25 280 39 280 Q52 280 54 264 L66 196 Q70 150 74 130Z" />
+                  <path
+                    transform="translate(240 0) scale(-1 1)"
+                    d="M66 108 Q42 116 36 166 L27 262 Q25 280 39 280 Q52 280 54 264 L66 196 Q70 150 74 130Z"
+                  />
+                  <path d="M76 300 L118 300 L114 424 L110 478 Q110 494 94 494 Q78 494 80 478 L84 424Z" />
+                  <path
+                    transform="translate(240 0) scale(-1 1)"
+                    d="M76 300 L118 300 L114 424 L110 478 Q110 494 94 494 Q78 494 80 478 L84 424Z"
+                  />
+                </g>
+              </defs>
+
+              <g
+                class="body-map__region body-map__region--body"
+                data-region="body"
+                tabindex="0"
+                role="button"
+                aria-label="Whole body: temperature"
+              >
+                <g class="body-map__outline"><use href="#body-silhouette" /></g>
+                <g class="body-map__fill"><use href="#body-silhouette" /></g>
+              </g>
+
+              <path class="body-map__leader" d="M139 46 H226" />
+              <path class="body-map__leader" d="M141 152 H226" />
+              <path class="body-map__leader" d="M146 228 H226" />
+              <path class="body-map__leader" d="M176 330 H226" />
+
+              <g
+                class="body-map__region"
+                data-region="brain"
+                tabindex="0"
+                role="button"
+                aria-label="Brain: sleep and mood"
+              >
+                <ellipse class="body-map__shape" cx="120" cy="46" rx="19" ry="15" />
+              </g>
+              <g
+                class="body-map__region"
+                data-region="heart"
+                tabindex="0"
+                role="button"
+                aria-label="Heart: heart rate and blood pressure"
+              >
+                <path
+                  class="body-map__shape"
+                  d="M120 174 C94 154 97 128 113 128 C117 128 120 131 120 136 C120 131 123 128 127 128 C143 128 146 154 120 174Z"
+                />
+              </g>
+              <g
+                class="body-map__region"
+                data-region="metab"
+                tabindex="0"
+                role="button"
+                aria-label="Metabolism: blood sugar"
+              >
+                <ellipse class="body-map__shape" cx="120" cy="228" rx="26" ry="20" />
+              </g>
+
+              <text class="body-map__label" x="232" y="50">Brain</text>
+              <text class="body-map__sublabel" x="232" y="64">sleep · mood</text>
+              <text class="body-map__label" x="232" y="156">Heart</text>
+              <text class="body-map__sublabel" x="232" y="170">pulse · pressure</text>
+              <text class="body-map__label" x="232" y="232">Metabolism</text>
+              <text class="body-map__sublabel" x="232" y="246">blood sugar</text>
+              <text class="body-map__label" x="232" y="334">Whole body</text>
+              <text class="body-map__sublabel" x="232" y="348">temperature</text>
+            </svg>
+            <p class="body-map__info" id="region-info"></p>
+            <div class="legend" id="status-legend"></div>
+          </aside>
+
+          <div class="dashboard__status">
+            <section class="alert-banner" id="alert-banner" aria-live="polite"></section>
+            <section class="card timeline" aria-labelledby="timeline-title">
+              <h2 class="card__title" id="timeline-title">Mission timeline · all indicators</h2>
+              <div class="heatmap" id="heatmap"></div>
+              <p class="timeline__note" id="heatmap-note"></p>
+            </section>
+          </div>
+        </div>
+
+        <section class="card earth-link" id="earth-link" aria-label="Earth communication link"></section>
+
+        <section class="card indicator-detail" id="indicator-detail" aria-label="Indicator detail"></section>
+
+        <div class="dashboard__insights">
+          <section class="card analysis" aria-label="Analysis">
+            <div id="analysis"></div>
+          </section>
+          <section class="card acquisition" aria-labelledby="acquisition-title">
+            <h2 class="card__title" id="acquisition-title">Data acquisition &amp; schedule</h2>
+            <div class="acquisition__body" id="acquisition"></div>
+          </section>
+        </div>
+
+        <section class="card risk-profile" aria-labelledby="risk-title">
+          <h2 class="card__title" id="risk-title">Environment risk profile</h2>
+          <div class="hazard-grid" id="hazard-grid"></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          All values are simulated. Thresholds are typical-adult guides for education; follow your flight surgeon and
+          onboard medical protocols.
+        </p>
+        <button class="link-button" id="reset-button" type="button">Reset mission data</button>
+      </footer>
+    </div>
+
+    <dialog class="dialog" id="log-dialog" aria-labelledby="log-dialog-title">
+      <form class="dialog__form" id="log-form" method="dialog"></form>
+    </dialog>
+
+    <dialog class="dialog" id="report-dialog" aria-labelledby="report-dialog-title">
+      <h2 class="dialog__title" id="report-dialog-title">Report for flight surgeon</h2>
+      <pre class="dialog__report" id="report-text"></pre>
+      <div class="button-row">
+        <button class="button button--primary" id="report-send" type="button">Send to Earth</button>
+        <button class="button" id="report-copy" type="button">Copy text</button>
+        <button class="button" id="report-close" type="button">Close</button>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      // ES modules and data files are blocked on file://, so main.js never runs there.
+      if (location.protocol === 'file:') {
+        const notice = document.getElementById('load-error');
+        notice.hidden = false;
+        notice.textContent = 'Open this page through a web server: run "npm start" and visit http://localhost:8080.';
+      }
+    </script>
+  </body>
+</html>

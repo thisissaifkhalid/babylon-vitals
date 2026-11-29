@@ -1,0 +1,30 @@
+{
+  "source": "NASA Human Research Program: five hazards of human spaceflight",
+  "hazards": [
+    {
+      "id": "radiation",
+      "name": "Space radiation",
+      "effect": "Cells, heart and immune system over long missions"
+    },
+    {
+      "id": "isolation",
+      "name": "Isolation & confinement",
+      "effect": "Sleep, mood and teamwork"
+    },
+    {
+      "id": "distance",
+      "name": "Distance from Earth",
+      "effect": "Delayed help: crew acts first, Earth answers later"
+    },
+    {
+      "id": "gravity",
+      "name": "Gravity fields",
+      "effect": "Fluid shifts, bone and muscle changes"
+    },
+    {
+      "id": "closed",
+      "name": "Hostile closed environments",
+      "effect": "Shared air and surfaces, noise, limited diet"
+    }
+  ]
+}

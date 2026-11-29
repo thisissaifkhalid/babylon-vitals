@@ -1,0 +1,44 @@
+{
+  "note": "Illustrative stressors. Each effect is the shift applied to a reading once fully ramped in.",
+  "scenarios": [
+    {
+      "id": "sleep",
+      "name": "Sleep deprivation",
+      "effects": {
+        "hr": 8,
+        "sys": 6,
+        "dia": 3,
+        "glu": 10,
+        "tmp": 0.1,
+        "slp": -2.4,
+        "mod": -3
+      }
+    },
+    {
+      "id": "dehyd",
+      "name": "Dehydration",
+      "effects": {
+        "hr": 14,
+        "sys": -9,
+        "dia": -5,
+        "glu": 7,
+        "tmp": 0.5,
+        "slp": -0.6,
+        "mod": -1.6
+      }
+    },
+    {
+      "id": "work",
+      "name": "High workload",
+      "effects": {
+        "hr": 9,
+        "sys": 9,
+        "dia": 5,
+        "glu": 12,
+        "tmp": 0.35,
+        "slp": -1.5,
+        "mod": -2.5
+      }
+    }
+  ]
+}

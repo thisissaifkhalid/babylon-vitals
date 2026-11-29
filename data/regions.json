@@ -1,0 +1,24 @@
+{
+  "regions": [
+    {
+      "id": "brain",
+      "name": "Brain",
+      "description": "The control center. It runs sleep, mood and attention, and it is sensitive to isolation, stress and sleep loss."
+    },
+    {
+      "id": "heart",
+      "name": "Heart",
+      "description": "Pumps blood around the body. In space it works against fluid shifts and changed gravity."
+    },
+    {
+      "id": "metab",
+      "name": "Metabolism",
+      "description": "Turns food into energy. Blood sugar is balanced here, mainly by the pancreas and liver."
+    },
+    {
+      "id": "body",
+      "name": "Whole body",
+      "description": "Skin, immune defence and temperature control. A closed cabin lets infections spread more easily."
+    }
+  ]
+}

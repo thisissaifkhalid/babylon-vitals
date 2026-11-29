@@ -1,0 +1,318 @@
+/* ==========================================================================
+   Base: design tokens, reset, typography and shared primitives
+   ========================================================================== */
+
+/* Registered so status colours can animate between states. */
+@property --status-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #9aa8c2;
+}
+
+:root {
+  /* surfaces */
+  --color-bg: #f4f7fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5fa;
+  --color-surface-sunken: #fbfcfe;
+  --color-border: #dbe3ee;
+  --color-border-soft: #edf1f7;
+
+  /* text */
+  --color-text: #13203a;
+  --color-text-soft: #34435f;
+  --color-text-muted: #5b6b88;
+  --color-text-faint: #8a98b3;
+
+  /* brand */
+  --color-primary: #1769e0;
+  --color-primary-soft: #eaf2ff;
+  --color-primary-border: #b9d2fb;
+  --color-secondary: #7c5cd6;
+  --color-accent: #b7791f;
+
+  /* status */
+  --color-ok: #1fb57f;
+  --color-ok-text: #12805a;
+  --color-ok-soft: #e4f6ee;
+  --color-watch: #f5a623;
+  --color-watch-text: #9a5a00;
+  --color-watch-soft: #fff3e0;
+  --color-alert: #e5484d;
+  --color-alert-text: #c5303a;
+  --color-alert-soft: #fdf0f0;
+  --color-alert-border: #f2b8bb;
+  --color-calibrating: #9aa8c2;
+
+  /* shape */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgb(19 32 58 / 4%), 0 6px 20px rgb(19 32 58 / 5%);
+
+  /* spacing */
+  --gap: 16px;
+
+  /* type */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  --transition-fast: 0.2s ease;
+}
+
+[data-status='ok'] {
+  --status-color: var(--color-ok);
+}
+[data-status='watch'] {
+  --status-color: var(--color-watch);
+}
+[data-status='alert'] {
+  --status-color: var(--color-alert);
+}
+[data-status='calibrating'] {
+  --status-color: var(--color-calibrating);
+}
+
+/* ---------- reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+body {
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 15px/1.5 var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- shared primitives ---------- */
+.card {
+  min-width: 0;
+  padding: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+.card__title,
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.button {
+  padding: 8px 14px;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+.button:hover {
+  border-color: var(--color-primary);
+}
+.button--primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+}
+.button--primary:hover {
+  background: #135bc4;
+}
+.button.is-active {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.link-button {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+}
+
+.status-dot {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--status-color);
+  border-radius: 50%;
+  transition: --status-color 0.3s ease;
+}
+.badge,
+.status-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  background: var(--status-color);
+  border-radius: var(--radius-pill);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.status-pill {
+  padding: 3px 12px;
+  font-size: 12.5px;
+  transition: --status-color 0.3s ease;
+}
+
+.notice {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  white-space: pre-line;
+}
+.notice--error {
+  margin-bottom: 14px;
+  background: var(--color-alert-soft);
+  border: 1px solid var(--color-alert-border);
+  color: #8f1f27;
+}
+
+.dialog {
+  width: calc(100% - 32px);
+  max-width: 560px;
+  padding: 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+}
+.dialog[open] {
+  margin: auto;
+}
+.dialog::backdrop {
+  background: rgb(19 32 58 / 45%);
+}
+.dialog__title {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+.dialog__field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+.dialog__field label {
+  min-width: 110px;
+}
+.dialog__field input {
+  width: 120px;
+  padding: 8px 10px;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+.dialog__field input:invalid {
+  border-color: var(--color-alert);
+}
+.dialog__unit,
+.dialog__hint {
+  color: var(--color-text-muted);
+}
+.dialog__hint {
+  margin: 8px 0;
+  font-size: 13px;
+}
+.dialog__report {
+  max-height: 55vh;
+  margin: 0;
+  overflow: auto;
+  padding: 12px;
+  background: #f7f9fc;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font: 12.5px/1.5 var(--font-mono);
+  white-space: pre-wrap;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 30;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  background: var(--color-text);
+  border-radius: var(--radius-md);
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

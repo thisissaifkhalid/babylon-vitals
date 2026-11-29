@@ -1,0 +1,40 @@
+{
+  "environments": [
+    {
+      "id": "iss",
+      "name": "Space station (low Earth orbit)",
+      "shortName": "Space station",
+      "delayNote": "Short delay: scheduled calls with the ground are routine.",
+      "longDelay": false,
+      "oneWayDelayMinutes": 0.5,
+      "elevatedHazards": ["gravity", "closed"]
+    },
+    {
+      "id": "transit",
+      "name": "Spacecraft (deep-space transit)",
+      "shortName": "Spacecraft",
+      "delayNote": "Delay grows with distance from Earth.",
+      "longDelay": true,
+      "oneWayDelayMinutes": 8,
+      "elevatedHazards": ["radiation", "isolation", "distance"]
+    },
+    {
+      "id": "moon",
+      "name": "Lunar base",
+      "shortName": "Lunar base",
+      "delayNote": "About 1.3 seconds one way: near real-time contact is possible.",
+      "longDelay": false,
+      "oneWayDelayMinutes": 0.03,
+      "elevatedHazards": ["radiation", "gravity", "closed"]
+    },
+    {
+      "id": "mars",
+      "name": "Mars base",
+      "shortName": "Mars base",
+      "delayNote": "About 3 to 22 minutes one way, depending on planet positions.",
+      "longDelay": true,
+      "oneWayDelayMinutes": 12,
+      "elevatedHazards": ["distance", "isolation", "radiation"]
+    }
+  ]
+}

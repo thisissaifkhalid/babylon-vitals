@@ -1,0 +1,10 @@
+{
+  "onboardChecklist": [
+    "Re-measure after 10 minutes of rest",
+    "Check sleep, hydration and workload",
+    "Note symptoms: headache, dizziness, nausea",
+    "Prepare the 14-day summary"
+  ],
+  "escalationSteps": ["re-measure after 10 min rest", "check sleep, hydration, workload", "send the 14-day summary"],
+  "groundReply": "Ground flight surgeon acknowledges the report. Continue monitoring and repeat the measurements in 24 hours."
+}

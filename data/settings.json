@@ -1,0 +1,48 @@
+{
+  "defaults": {
+    "day": 7,
+    "mode": "standard",
+    "environment": "mars",
+    "indicator": "hr",
+    "tab": "how"
+  },
+  "detection": {
+    "watchZ": 1.5,
+    "alertZ": 2.5,
+    "patternMinIndicators": 3,
+    "chartCorridorZ": 1.5
+  },
+  "scenario": {
+    "rampDays": 4
+  },
+  "playback": {
+    "stepMs": 900
+  },
+  "earthLink": {
+    "simulatedMinutesPerSecond": 3,
+    "minimumSeconds": 3,
+    "tickMs": 200
+  },
+  "detailTabs": [
+    {
+      "id": "how",
+      "label": "Measure"
+    },
+    {
+      "id": "why",
+      "label": "Why"
+    },
+    {
+      "id": "space",
+      "label": "In space"
+    },
+    {
+      "id": "alert",
+      "label": "Limits"
+    },
+    {
+      "id": "act",
+      "label": "Actions"
+    }
+  ]
+}
